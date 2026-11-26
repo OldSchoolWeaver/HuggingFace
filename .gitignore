@@ -32,3 +32,9 @@ mcp-servers/memory/
 
 # Jupyter autosave copies
 .ipynb_checkpoints/
+
+# m2e_engineering_agent: the whole project is kept out of this repo
+m2e_engineering_agent/
+
+# rag_agent: the Chroma vector store, rebuilt by the notebook
+rag_agent/vector_db/
