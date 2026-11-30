@@ -38,3 +38,4 @@ m2e_engineering_agent/
 
 # rag_agent: the Chroma vector store, rebuilt by the notebook
 rag_agent/vector_db/
+rag_agent/preprocessed_db/

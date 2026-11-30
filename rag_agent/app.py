@@ -1,7 +1,7 @@
 import gradio as gr
 from dotenv import load_dotenv
 
-from implementation.answer import answer_question
+from advanced.answer import answer_question
 
 load_dotenv(override=True)
 
@@ -26,7 +26,11 @@ def chat(history):
     last_message = message_text(history[-1])
     # answer_question expects plain {"role", "content": str} messages
     prior = [{"role": m["role"], "content": message_text(m)} for m in history[:-1]]
-    answer, context = answer_question(last_message, prior)
+    try:
+        answer, context = answer_question(last_message, prior)
+    except Exception as error:  # show what went wrong instead of an endless spinner
+        history.append({"role": "assistant", "content": f"⚠️ {type(error).__name__}: {error}"})
+        return history, "*No context: the question failed.*"
     history.append({"role": "assistant", "content": answer})
     return history, format_context(context)
 

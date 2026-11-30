@@ -10,13 +10,13 @@ from litellm import acompletion, completion
 from pydantic import BaseModel, Field
 
 from evaluation.test import TestQuestion, load_tests
-from implementation.answer import aanswer_question, afetch_context, answer_question, fetch_context
+from advanced.answer import aanswer_question, afetch_context, answer_question, fetch_context
 
 
 load_dotenv(override=True)
 
-MODEL = "openai/gpt-6-luna"
-db_name = "vector_db"
+MODEL = "openai/gpt-6-luna"  # the judge
+
 
 # How many tests run at once (lower it if your gateway or provider rate-limits you)
 MAX_CONCURRENCY = int(os.getenv("EVAL_CONCURRENCY", "10"))
